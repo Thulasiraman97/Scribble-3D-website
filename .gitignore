@@ -1,0 +1,7 @@
+node_modules/
+dist/
+shots/
+tmp/
+flow/raw/
+.DS_Store
+*.log

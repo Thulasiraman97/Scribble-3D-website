@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scribbles: handmade resin jewellery</title>
+<meta name="description" content="Handmade resin jewellery shaped like rain, sea, petals, embers and wildflowers. See all 20 pieces and how each one is made.">
+<meta name="theme-color" content="#f4e9e0"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Scribbles: handmade resin jewellery"><meta property="og:description" content="Nature, held in resin."><meta property="og:image" content="/share.jpg">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body data-tone="light">
+<a class="skip" href="#pieces">Skip to the pieces</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Scribbles, back to top">Scribbles</a>
+  <nav aria-label="Main"><a href="#moments">Moments</a><a href="#pieces">Pieces</a><a href="#make">How it is made</a><a href="#worn">Worn</a></nav>
+  <button class="kept" id="kept-open" type="button">Kept <b id="kept-n">0</b></button>
+</header>
+
+<main>
+<section id="top" class="hero" data-stage="top">
+  <div class="hero-copy">
+    <h1 data-gl="hero"><span>Nature,</span> <span>held in</span> <span>resin.</span></h1>
+    <p>Jewellery made by hand in clear resin, shaped like rain, sea and petals.</p>
+    <a class="btn" href="#pieces">See all 20 pieces</a>
+  </div>
+</section>
+
+<section id="moments" class="moments" data-stage="moments" aria-label="Five moments">
+  <div class="sticky">
+    <article class="chapter" data-i="0"><h2 data-gl="rain"><span>Rain</span></h2><div><p>The second before a drop lets go of a leaf. Clear resin, gold leaf, wire you cannot see.</p><a class="more" href="#pieces" data-from="rain">See the Rain pieces</a></div></article>
+    <article class="chapter" data-i="1"><h2 data-gl="ocean"><span>Ocean</span></h2><div><p>A wave as it turns over. Blue goes in one thin layer at a time, and the foam goes last.</p><a class="more" href="#pieces" data-from="ocean">See the Ocean pieces</a></div></article>
+    <article class="chapter" data-i="2"><h2 data-gl="bloom"><span>Bloom</span></h2><div><p>Bougainvillea over a garden wall. Petals thin enough to let the morning through.</p><a class="more" href="#pieces" data-from="bloom">See the Bloom pieces</a></div></article>
+    <article class="chapter" data-i="3"><h2 data-gl="ember"><span>Ember</span></h2><div><p>Lava slowing down in the dark. Smoke outside, fire in the middle, gold where they meet.</p><a class="more" href="#pieces" data-from="ember">See the Ember pieces</a></div></article>
+    <article class="chapter" data-i="4"><h2 data-gl="field"><span>Field</span></h2><div><p>Wildflowers at the end of the day. Pressed flat, then sealed under clear resin.</p><a class="more" href="#pieces" data-from="field">See the Field pieces</a></div></article>
+    <ol class="beads" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+  </div>
+</section>
+
+<section id="pieces" class="pieces solid">
+  <div class="pieces-head"><h2>Twenty pieces</h2>
+    <div class="filters" role="group" aria-label="Show pieces from"><button type="button" aria-pressed="true" data-from="all">All</button><button type="button" aria-pressed="false" data-from="rain">Rain</button><button type="button" aria-pressed="false" data-from="ocean">Ocean</button><button type="button" aria-pressed="false" data-from="bloom">Bloom</button><button type="button" aria-pressed="false" data-from="ember">Ember</button><button type="button" aria-pressed="false" data-from="field">Field</button><i class="filter-bead" aria-hidden="true"></i></div>
+  </div>
+  <ul class="grid" id="grid"></ul><p class="sr" aria-live="polite" id="count"></p>
+  <div class="loupe" id="loupe" aria-hidden="true"><i></i></div>
+</section>
+
+<section id="make" class="make" data-stage="make" aria-label="How a piece is made">
+  <div class="sticky">
+    <h2 class="make-title">Made one at a time</h2>
+    <ol class="steps">
+      <li><h3>Find</h3><p>A flower is picked, pressed and laid into a gold frame with tweezers.</p></li>
+      <li><h3>Pour</h3><p>Resin goes in as a thin thread. It finds the edges by itself and rises into a dome.</p></li>
+      <li><h3>Set</h3><p>A violet lamp passes over until the resin is hard and clear.</p></li>
+      <li><h3>Hang</h3><p>The edge is polished, the chain goes on, and it is ready to wear.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="bench" class="bench solid" aria-label="At the bench">
+  <div class="bench-frame"><video id="v-bench" muted loop playsinline preload="none" poster="/film/bench.jpg" data-src="/film/bench.mp4" aria-label="Clear resin being poured over a pink flower"></video></div>
+  <button class="pause" type="button" data-film="v-bench">Pause film</button>
+</section>
+
+<section id="worn" class="worn solid">
+  <div class="worn-wide"><video id="v-worn" muted loop playsinline preload="none" poster="/film/worn-rain.jpg" data-src="/film/worn-rain.mp4" aria-label="A woman at a rainy window wearing a necklace of clear drops"></video><h2>Worn like weather</h2><button class="pause" type="button" data-film="v-worn">Pause film</button></div>
+  <div class="worn-pair">
+    <figure class="drift"><img src="/film/worn-bloom.jpg" alt="Pink flower earrings and necklace worn with white cotton in a garden" width="1200" height="1500" loading="lazy"></figure>
+    <figure class="drift"><img src="/film/worn-field.jpg" alt="Round gold-rimmed earring with pressed white flowers, seen from the side" width="1200" height="1500" loading="lazy"></figure>
+    <div class="care"><h2>Keep it clear</h2><ul><li>Put it on after perfume and cream.</li><li>Take it off before you swim or sleep.</li><li>Wipe it with a soft, dry cloth.</li><li>Keep it out of strong sun.</li></ul></div>
+  </div>
+</section>
+
+<section id="end" class="end" data-stage="end">
+  <p class="end-line">Inspired by nature, crafted with imagination.</p>
+  <a class="btn" href="https://www.instagram.com/scribblesjewellery/" target="_blank" rel="noopener">Ask on Instagram</a>
+  <h2 data-gl="end" class="end-word"><span>Scribbles</span></h2>
+  <footer><span>Handmade in India</span><a href="#top">Back to the first drop</a></footer>
+</section>
+</main>
+
+<dialog id="piece" class="piece" aria-labelledby="piece-name">
+  <button class="close" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="piece-view" id="piece-view"><img alt=""><canvas hidden tabindex="0" role="slider" aria-label="Turn the piece" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"></canvas><span class="turn-hint">Drag to turn</span></div>
+  <div class="piece-copy"><h2 id="piece-name"></h2><p class="piece-kind"></p><p class="piece-line"></p><p class="piece-price"></p>
+    <div class="piece-do"><button class="btn" type="button" id="piece-keep"></button><a class="more" id="piece-ask" href="https://www.instagram.com/scribblesjewellery/" target="_blank" rel="noopener">Ask about it on Instagram</a></div></div>
+</dialog>
+<dialog id="kept" class="tray" aria-labelledby="kept-h"><button class="close" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h2 id="kept-h">Kept</h2><ul id="kept-list"></ul><p id="kept-empty">Nothing here yet. Open a piece and keep the ones you like.</p>
+  <div class="tray-do"><button class="btn" id="kept-copy" type="button">Copy this list</button><a class="more" href="https://www.instagram.com/scribblesjewellery/" target="_blank" rel="noopener">Open Instagram to send it</a></div></dialog>
+<div class="films" aria-hidden="true"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

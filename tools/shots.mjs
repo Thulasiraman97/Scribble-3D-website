@@ -1,0 +1,9 @@
+// node tools/shots.mjs [1440x900] [spot,spot]   Walks the page and saves screenshots to shots/
+import { mkdirSync } from 'node:fs'; mkdirSync('shots', { recursive: true }); import { open } from './browser.mjs';
+const [size = '1440x900', only = '', mode = ''] = process.argv.slice(2), [w, h] = size.split('x').map(Number), phone = w < 700, { base, close, browser } = await open(), p = await browser.newPage();
+p.on('pageerror', (e) => console.log('ERR', e.message)); p.on('console', (m) => ['error', 'warn'].includes(m.type()) && console.log(m.text().slice(0, 900)));
+await p.setViewport({ width: w, height: h, deviceScaleFactor: phone ? 2 : 1, isMobile: phone, hasTouch: phone }); if (mode === 'still') await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+await p.goto(base + '/', { waitUntil: 'load' }); await new Promise((r) => setTimeout(r, 4500));
+const S = { h0: ['top', 0], h1: ['top', .45], h2: ['top', .8], r0: ['moments', .008], r1: ['moments', .04], r2: ['moments', .115], o0: ['moments', .18], o1: ['moments', .315], b1: ['moments', .515], e1: ['moments', .715], f1: ['moments', .915], p0: ['pieces', 0], p1: ['pieces', .4], m0: ['make', .0], m1: ['make', .2], m2: ['make', .42], m3: ['make', .64], m4: ['make', .97], be: ['bench', 0], w0: ['worn', 0], w1: ['worn', .9], e0: ['end', .6], e9: ['end', 1] };
+for (const [n, [id, k]] of Object.entries(S)) { if (only && !only.split(',').includes(n)) continue; await p.evaluate((id, k) => { const [t, H] = window.__box()[id]; window.__go(id === 'top' ? k * innerHeight : t + Math.max(0, H - innerHeight) * k); }, id, k); await new Promise((r) => setTimeout(r, 1900)); await p.screenshot({ path: `shots/${size}-${n}.jpg`, type: 'jpeg', quality: 86 }); }
+console.log(await p.evaluate(() => `overflow ${document.documentElement.scrollWidth - innerWidth} height ${document.body.scrollHeight}`)); await close(); process.exit(0);

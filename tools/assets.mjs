@@ -1,0 +1,12 @@
+// node tools/assets.mjs   Cuts the originals in /flow into the sizes the site uses.
+import { execFileSync } from 'node:child_process'; import { existsSync } from 'node:fs';
+const ff = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a]);
+const raw = { lagoon: 'ocean-lagoon', 'lava-drop': 'ember-lava-drop', 'first-drop': 'rain-first-drop', hibiscus: 'bloom-hibiscus', 'forget-me-not': 'field-bangle', cinder: 'ember-cinder', 'long-rain': 'rain-long-drops', fern: 'field-fern', shoreline: 'ocean-shoreline-ring', maple: 'field-autumn', 'petal-earrings': 'bloom-petal-earrings', 'magma-cuff': 'ember-cuff', 'dew-line': 'rain-dew-line', 'sea-glass': 'ocean-sea-glass', 'petal-rain': 'bloom-petal-rain' };
+const real = { 'triple-rainfall': ['rain', '1440:1800:0:90'], 'tidal-star': ['ocean', '1152:1440:144:0'], 'bougainvillea-lariat': ['bloom', '1440:1800:0:0'], 'pale-blossom': ['blossom', '768:960:330:0'], 'daisy-moon': ['earring-a', '1152:1440:130:0'] };
+const piece = (src, id, crop) => { if (!existsSync(src)) return console.log('missing', src); for (const [s, w] of [['m', 720], ['l', 1400]]) ff('-i', src, '-vf', `crop=${crop},scale='min(${w},iw)':-2:flags=lanczos`, '-c:v', 'libwebp', '-quality', s === 'm' ? '80' : '84', `public/pieces/${id}-${s}.webp`); };
+for (const [id, f] of Object.entries(raw)) piece(`flow/raw/${f}.png`, id, '1560:1950:96:0'); for (const [id, [f, c]] of Object.entries(real)) piece(`flow/brand/${f}.jpg`, id, c);
+for (const n of ['rain', 'ocean', 'bloom', 'ember', 'field']) existsSync(`flow/raw/m-${n}.png`) && ff('-i', `flow/raw/m-${n}.png`, '-vf', "crop=iw*0.8:ih*0.8:iw*0.09:0,scale=1600:900", '-q:v', '4', `public/film/${n}.jpg`);
+for (const [f, o] of [['bench-pour', 'bench'], ['worn-rain', 'worn-rain']]) existsSync(`flow/raw/${f}.png`) && ff('-i', `flow/raw/${f}.png`, '-vf', `crop=iw*0.8:ih*0.8:${o === 'bench' ? 'iw*0.1' : 0}:0,scale=1920:1080`, '-q:v', '4', `public/film/${o}.jpg`);
+for (const f of ['worn-bloom', 'worn-field']) existsSync(`flow/raw/${f}.png`) && ff('-i', `flow/raw/${f}.png`, '-vf', 'crop=1560:1950:96:0,scale=1200:-2', '-q:v', '4', `public/film/${f}.jpg`);
+for (const [f, o] of [['k-bougainvillea', 'bougainvillea'], ['k-blossom', 'blossom'], ['k-blue', 'blue'], ['k-maple', 'maple']]) existsSync(`flow/raw/${f}.png`) && ff('-i', `flow/raw/${f}.png`, '-vf', "scale=768:768,chromakey=0x00FF00:0.2:0.08,despill=green", '-c:v', 'libwebp', '-quality', '88', `public/inside/${o}.webp`);
+console.log('assets ready');
